@@ -351,6 +351,58 @@
         "domain": "数学",
         "description": "求和运算符的符号用法。"
       }
+    },
+    {
+      "id": "FSG-EXPR-000014",
+      "node_type": "expression",
+      "label": "A",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+0041",
+        "unicode_name": "LATIN CAPITAL LETTER A",
+        "language": "und",
+        "script": "Latin",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000015",
+      "node_type": "expression",
+      "label": "B",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+0042",
+        "unicode_name": "LATIN CAPITAL LETTER B",
+        "language": "und",
+        "script": "Latin",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000016",
+      "node_type": "expression",
+      "label": "Σ",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+03A3",
+        "unicode_name": "GREEK CAPITAL LETTER SIGMA",
+        "language": "und",
+        "script": "Greek",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000017",
+      "node_type": "expression",
+      "label": "∑",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+2211",
+        "unicode_name": "N-ARY SUMMATION",
+        "language": "und",
+        "script": "Common",
+        "expression_type": "mathematical_operator"
+      }
     }
   ],
   "edges": [
