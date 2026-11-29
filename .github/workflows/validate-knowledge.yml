@@ -1,0 +1,30 @@
+name: Validate knowledge registry
+
+on:
+  pull_request:
+    paths:
+      - "wiki-src/数据/**"
+      - "wiki-src/校验数据.py"
+      - ".github/workflows/validate-knowledge.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "wiki-src/数据/**"
+      - "wiki-src/校验数据.py"
+      - ".github/workflows/validate-knowledge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate registry
+        run: python3 wiki-src/校验数据.py --check
