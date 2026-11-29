@@ -397,6 +397,7 @@ def 构建():
             标签 = '<div class="标签行">%s</div>' % "".join(
                 '<span class="标签">%s</span>' % html.escape(t) for t in 条["标签"])
 
+        图谱块 = 内嵌图谱HTML(条, 前缀)
         反链块 = ""
         if 反链[条["编号"]]:
             项 = []
@@ -441,6 +442,7 @@ def 内嵌图谱HTML(条, 前缀):
 %s
 %s
 %s
+%s
 </article>
 <div class="页脚">
 <a href="%sindex.html">← 返回%s</a>
@@ -450,7 +452,7 @@ def 内嵌图谱HTML(条, 前缀):
 <div class="搜面板" id="搜面板">
 <div class="搜提示" id="搜提示"></div>
 <div id="结果列表"></div>
-</div>""" % (html.escape(条["标题"]), 面包, 正文, 标签, 反链块,
+</div>""" % (html.escape(条["标题"]), 面包, 正文, 标签, 图谱块, 反链块,
             前缀, 分类名, 版本, 构建日期)
 
         目标 = 输出目录 / 条["路径"]
