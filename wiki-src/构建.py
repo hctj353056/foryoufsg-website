@@ -350,6 +350,35 @@ def 页面(标题, 主体, 深, 额外脚本="", 是首页=False):
     )
 
 
+def 内嵌图谱HTML(条, 前缀):
+    图路径 = 源码目录 / "数据" / "graph.json"
+    注册路径 = 源码目录 / "数据" / "registry.json"
+    if not 图路径.exists() or not 注册路径.exists():
+        return ""
+    try:
+        图 = json.loads(图路径.read_text(encoding="utf-8"))
+        注册 = json.loads(注册路径.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    当前概念 = next((c for c in 注册.get("concepts", []) if c.get("preferred_label") == 条["标题"]), None)
+    if not 当前概念:
+        return ""
+    根 = 当前概念["id"]
+    节点表 = {n["id"]: n for n in 图.get("nodes", [])}
+    边们 = 图.get("edges", 图.get("relations", []))
+    相关边 = [e for e in 边们 if e.get("source") == 根 or e.get("target") == 根]
+    ids = {根}
+    for e in 相关边:
+        ids.update([e.get("source"), e.get("target")])
+    ids.discard(None)
+    nodes = [节点表[i] for i in ids if i in 节点表]
+    if len(nodes) < 2:
+        return ""
+    pathmap = {e.get("concept_id"): e.get("path") for e in 注册.get("entries", [])}
+    data = [{"id":n.get("id"),"label":n.get("label",n.get("name","")),"type":n.get("node_type",""),"desc":n.get("description",""),"href":pathmap.get(n.get("registry_ref",n.get("id")),"")} for n in nodes]
+    rels = [{"source":e.get("source"),"target":e.get("target"),"label":e.get("relation","")} for e in 相关边 if e.get("source") in ids and e.get("target") in ids]
+    return '<section class="内嵌图谱"><h2>概念关系</h2><div class="图头"><span>局部关系网络</span><small>点击节点查看词条或关系</small></div><div class="图滚动"><svg id="entryGraph" viewBox="0 0 720 380"></svg></div><div id="entryGraphInfo">当前词条：'+html.escape(条["标题"])+'</div><small class="图注">当前概念及直接关联 · 暂定关系以图谱数据为准</small></section><style>.内嵌图谱{margin:28px 0;padding:16px;border:1px solid var(--线灰);border-radius:13px;background:var(--卡)}.内嵌图谱 h2{margin:0 0 12px;color:var(--金);font-size:1em}.图头{display:flex;justify-content:space-between;font-size:.82em;padding-bottom:10px}.图头 small,.图注{color:var(--次);font-size:.75em}.图滚动{overflow:auto;background:radial-gradient(ellipse at 50% 50%,var(--金淡),transparent 70%);border-radius:10px}.图滚动 svg{display:block;width:100%;min-width:560px;height:auto}.gEdge{stroke:var(--次);stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:4 4}.gNode{cursor:pointer}.gNode rect{fill:var(--底2);stroke:var(--线);stroke-width:1.5}.gNode.root rect{fill:var(--金淡);stroke:var(--金);stroke-width:2.5}.gNode text{fill:var(--字);font:13px var(--衬线);pointer-events:none}.gNode:hover rect{stroke:var(--金);stroke-width:2.5}#entryGraphInfo{padding:10px 2px;font-size:.8em;color:var(--字浅)}.图注{display:block;margin-top:4px}</style><script>(function(){const ns='+json.dumps(data,ensure_ascii=False)+',es='+json.dumps(rels,ensure_ascii=False)+',root='+json.dumps(根)+',prefix='+json.dumps(前缀)+';const s=document.getElementById("entryGraph"),info=document.getElementById("entryGraphInfo");if(!s)return;const p=new Map([[root,{x:360,y:190}]]),o=ns.filter(n=>n.id!==root);o.forEach((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(o.length,1);p.set(n.id,{x:360+220*Math.cos(a),y:190+135*Math.sin(a)});});function el(t,a){const e=document.createElementNS("http://www.w3.org/2000/svg",t);Object.entries(a||{}).forEach(([k,v])=>e.setAttribute(k,v));return e;}es.forEach(e=>{const a=p.get(e.source),b=p.get(e.target);if(a&&b)s.appendChild(el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:"gEdge"}));});ns.forEach(n=>{const q=p.get(n.id),g=el("g",{class:"gNode "+(n.id===root?"root":"")}),w=Math.max(76,Math.min(145,(n.label||"").length*15+24));g.appendChild(el("rect",{x:q.x-w/2,y:q.y-19,width:w,height:38,rx:19}));const t=el("text",{x:q.x,y:q.y+5,"text-anchor":"middle"});t.textContent=n.label;g.appendChild(t);g.addEventListener("click",()=>{info.textContent=n.label+" · "+(n.desc||n.type||"");if(n.href){const href=prefix+n.href.split("/").map(encodeURIComponent).join("/").replace(/\\.md$/,".html");info.innerHTML="<a href="+JSON.stringify(href)+">"+n.label+" · 打开词条 ↗</a>";}});s.appendChild(g);});})();</script>'
+
 # ═══════════════ 构建 ═══════════════
 def 构建():
     global 词条们全局, 当前编号全局
@@ -397,6 +426,7 @@ def 构建():
             标签 = '<div class="标签行">%s</div>' % "".join(
                 '<span class="标签">%s</span>' % html.escape(t) for t in 条["标签"])
 
+        图谱块 = 内嵌图谱HTML(条, 前缀)
         反链块 = ""
         if 反链[条["编号"]]:
             项 = []
@@ -413,6 +443,7 @@ def 构建():
 %s
 %s
 %s
+%s
 </article>
 <div class="页脚">
 <a href="%sindex.html">← 返回%s</a>
@@ -422,7 +453,7 @@ def 构建():
 <div class="搜面板" id="搜面板">
 <div class="搜提示" id="搜提示"></div>
 <div id="结果列表"></div>
-</div>""" % (html.escape(条["标题"]), 面包, 正文, 标签, 反链块,
+</div>""" % (html.escape(条["标题"]), 面包, 正文, 标签, 图谱块, 反链块,
             前缀, 分类名, 版本, 构建日期)
 
         目标 = 输出目录 / 条["路径"]
