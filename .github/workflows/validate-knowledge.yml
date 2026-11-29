@@ -5,11 +5,13 @@ on:
     paths:
       - "wiki-src/**"
       - ".github/workflows/validate-knowledge.yml"
+      - ".github/workflows/deploy.yml"
   push:
     branches: ["main"]
     paths:
       - "wiki-src/**"
       - ".github/workflows/validate-knowledge.yml"
+      - ".github/workflows/deploy.yml"
 
 permissions:
   contents: read
@@ -27,9 +29,16 @@ jobs:
       - name: Build static website
         run: python3 wiki-src/构建.py
       - name: Validate and export registry
-        run: python3 wiki-src/校验数据.py --export
+        run: |
+          python3 wiki-src/校验数据.py --export
+          python3 wiki-src/校验图谱.py --export
       - name: Verify generated API files
         run: |
           test -s _site/data/v1/manifest.json
           test -s _site/data/v1/registry.json
+          test -s _site/data/v1/graph.json
           python3 -m json.tool _site/data/v1/registry.json > /dev/null
+          python3 -m json.tool _site/data/v1/graph.json > /dev/null
+          mkdir -p _site/图谱
+          cp wiki-src/图谱.html _site/图谱/index.html
+          test -s _site/图谱/index.html

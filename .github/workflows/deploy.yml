@@ -26,7 +26,13 @@ jobs:
       - name: 构建词库
         run: python3 wiki-src/构建.py
       - name: 校验并导出机器可读词库
-        run: python3 wiki-src/校验数据.py --export
+        run: |
+          python3 wiki-src/校验数据.py --export
+          python3 wiki-src/校验图谱.py --export
+      - name: 发布图谱浏览器
+        run: |
+          mkdir -p _site/图谱
+          cp wiki-src/图谱.html _site/图谱/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

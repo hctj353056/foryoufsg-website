@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fsg.foryoufsg.com/data/v1/graph.schema.json",
+  "title": "FSG Typed Knowledge Graph",
+  "type": "object",
+  "required": [
+    "graph_id",
+    "graph_version",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "graph_id": {
+      "const": "FSG-KNOWLEDGE-GRAPH"
+    },
+    "graph_version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "node_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "relation_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "node_type",
+          "label",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "node_type": {
+            "enum": [
+              "concept",
+              "expression",
+              "usage"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "registry_ref": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "provisional",
+              "reviewed",
+              "deprecated"
+            ]
+          },
+          "level": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object"
+          },
+          "context": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "relation",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^FSG-GEDGE-[0-9]{6}$"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "context": {
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "provisional",
+              "reviewed",
+              "deprecated"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

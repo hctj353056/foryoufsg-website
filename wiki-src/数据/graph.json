@@ -1,0 +1,686 @@
+{
+  "graph_id": "FSG-KNOWLEDGE-GRAPH",
+  "graph_version": "0.1.0",
+  "description": "试验性有类型有向图。节点标识概念、表达形式与具体用法；边表达带类型的有向关系。分类树只是图谱的一种视图。",
+  "node_types": [
+    "concept",
+    "expression",
+    "usage"
+  ],
+  "relation_types": [
+    "denotes",
+    "has_narrower_concept",
+    "is_instance_of",
+    "has_member",
+    "used_in_system",
+    "has_usage",
+    "interpreted_as"
+  ],
+  "nodes": [
+    {
+      "id": "FSG-CONCEPT-000001",
+      "node_type": "concept",
+      "label": "符号",
+      "registry_ref": "FSG-CONCEPT-000001",
+      "status": "provisional",
+      "level": "T0",
+      "description": "符号主题的组织起点；T0 是词库内部层级，不是绝对本体起点。"
+    },
+    {
+      "id": "FSG-CONCEPT-000002",
+      "node_type": "concept",
+      "label": "字符",
+      "registry_ref": "FSG-CONCEPT-000002",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000003",
+      "node_type": "concept",
+      "label": "文字",
+      "registry_ref": "FSG-CONCEPT-000003",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000004",
+      "node_type": "concept",
+      "label": "语素",
+      "registry_ref": "FSG-CONCEPT-000004",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000005",
+      "node_type": "concept",
+      "label": "词",
+      "registry_ref": "FSG-CONCEPT-000005",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000006",
+      "node_type": "concept",
+      "label": "词汇",
+      "registry_ref": "FSG-CONCEPT-000006",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000007",
+      "node_type": "concept",
+      "label": "义项",
+      "registry_ref": "FSG-CONCEPT-000007",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000008",
+      "node_type": "concept",
+      "label": "概念",
+      "registry_ref": "FSG-CONCEPT-000008",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000009",
+      "node_type": "concept",
+      "label": "意义",
+      "registry_ref": "FSG-CONCEPT-000009",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000010",
+      "node_type": "concept",
+      "label": "语境",
+      "registry_ref": "FSG-CONCEPT-000010",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000011",
+      "node_type": "concept",
+      "label": "领域",
+      "registry_ref": "FSG-CONCEPT-000011",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000012",
+      "node_type": "concept",
+      "label": "表征",
+      "registry_ref": "FSG-CONCEPT-000012",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-CONCEPT-000013",
+      "node_type": "concept",
+      "label": "意象",
+      "registry_ref": "FSG-CONCEPT-000013",
+      "status": "provisional",
+      "level": null,
+      "description": ""
+    },
+    {
+      "id": "FSG-EXPR-000001",
+      "node_type": "expression",
+      "label": "符号",
+      "registry_ref": "FSG-EXPR-000001",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000002",
+      "node_type": "expression",
+      "label": "字符",
+      "registry_ref": "FSG-EXPR-000002",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000003",
+      "node_type": "expression",
+      "label": "文字",
+      "registry_ref": "FSG-EXPR-000003",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000004",
+      "node_type": "expression",
+      "label": "语素",
+      "registry_ref": "FSG-EXPR-000004",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000005",
+      "node_type": "expression",
+      "label": "词",
+      "registry_ref": "FSG-EXPR-000005",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000006",
+      "node_type": "expression",
+      "label": "词汇",
+      "registry_ref": "FSG-EXPR-000006",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000007",
+      "node_type": "expression",
+      "label": "义项",
+      "registry_ref": "FSG-EXPR-000007",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000008",
+      "node_type": "expression",
+      "label": "概念",
+      "registry_ref": "FSG-EXPR-000008",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000009",
+      "node_type": "expression",
+      "label": "意义",
+      "registry_ref": "FSG-EXPR-000009",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000010",
+      "node_type": "expression",
+      "label": "语境",
+      "registry_ref": "FSG-EXPR-000010",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000011",
+      "node_type": "expression",
+      "label": "领域",
+      "registry_ref": "FSG-EXPR-000011",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000012",
+      "node_type": "expression",
+      "label": "表征",
+      "registry_ref": "FSG-EXPR-000012",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000013",
+      "node_type": "expression",
+      "label": "意象",
+      "registry_ref": "FSG-EXPR-000013",
+      "status": "provisional",
+      "attributes": {
+        "language": "zh-Hans",
+        "script": "Han",
+        "expression_type": "lexical_expression"
+      }
+    },
+    {
+      "id": "FSG-GNODE-000001",
+      "node_type": "concept",
+      "label": "字母",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000002",
+      "node_type": "concept",
+      "label": "拉丁字母表",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000003",
+      "node_type": "concept",
+      "label": "希腊字母表",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000004",
+      "node_type": "concept",
+      "label": "数学符号",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000005",
+      "node_type": "concept",
+      "label": "数学变量",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000006",
+      "node_type": "concept",
+      "label": "求和运算符",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000007",
+      "node_type": "concept",
+      "label": "图形符号",
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GNODE-000008",
+      "node_type": "usage",
+      "label": "A 在代数表达式中作为变量",
+      "status": "provisional",
+      "context": {
+        "domain": "数学",
+        "description": "示例用法；A 在此上下文中充当变量记号。"
+      }
+    },
+    {
+      "id": "FSG-GNODE-000009",
+      "node_type": "usage",
+      "label": "∑ 在数学表达式中表示求和",
+      "status": "provisional",
+      "context": {
+        "domain": "数学",
+        "description": "求和运算符的符号用法。"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000014",
+      "node_type": "expression",
+      "label": "A",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+0041",
+        "unicode_name": "LATIN CAPITAL LETTER A",
+        "language": "und",
+        "script": "Latin",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000015",
+      "node_type": "expression",
+      "label": "B",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+0042",
+        "unicode_name": "LATIN CAPITAL LETTER B",
+        "language": "und",
+        "script": "Latin",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000016",
+      "node_type": "expression",
+      "label": "Σ",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+03A3",
+        "unicode_name": "GREEK CAPITAL LETTER SIGMA",
+        "language": "und",
+        "script": "Greek",
+        "expression_type": "character_and_letter"
+      }
+    },
+    {
+      "id": "FSG-EXPR-000017",
+      "node_type": "expression",
+      "label": "∑",
+      "status": "provisional",
+      "attributes": {
+        "unicode_code_point": "U+2211",
+        "unicode_name": "N-ARY SUMMATION",
+        "language": "und",
+        "script": "Common",
+        "expression_type": "mathematical_operator"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "FSG-GEDGE-000001",
+      "source": "FSG-EXPR-000001",
+      "target": "FSG-CONCEPT-000001",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000002",
+      "source": "FSG-EXPR-000002",
+      "target": "FSG-CONCEPT-000002",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000003",
+      "source": "FSG-EXPR-000003",
+      "target": "FSG-CONCEPT-000003",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000004",
+      "source": "FSG-EXPR-000004",
+      "target": "FSG-CONCEPT-000004",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000005",
+      "source": "FSG-EXPR-000005",
+      "target": "FSG-CONCEPT-000005",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000006",
+      "source": "FSG-EXPR-000006",
+      "target": "FSG-CONCEPT-000006",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000007",
+      "source": "FSG-EXPR-000007",
+      "target": "FSG-CONCEPT-000007",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000008",
+      "source": "FSG-EXPR-000008",
+      "target": "FSG-CONCEPT-000008",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000009",
+      "source": "FSG-EXPR-000009",
+      "target": "FSG-CONCEPT-000009",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000010",
+      "source": "FSG-EXPR-000010",
+      "target": "FSG-CONCEPT-000010",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000011",
+      "source": "FSG-EXPR-000011",
+      "target": "FSG-CONCEPT-000011",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000012",
+      "source": "FSG-EXPR-000012",
+      "target": "FSG-CONCEPT-000012",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000013",
+      "source": "FSG-EXPR-000013",
+      "target": "FSG-CONCEPT-000013",
+      "relation": "denotes",
+      "context": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000014",
+      "source": "FSG-CONCEPT-000001",
+      "target": "FSG-CONCEPT-000002",
+      "relation": "has_narrower_concept",
+      "context": {
+        "note": "工作分类：字符可作为符号的一类表达形式，边界仍需按学科细化。"
+      },
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000015",
+      "source": "FSG-CONCEPT-000001",
+      "target": "FSG-GNODE-000004",
+      "relation": "has_narrower_concept",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000016",
+      "source": "FSG-CONCEPT-000001",
+      "target": "FSG-GNODE-000007",
+      "relation": "has_narrower_concept",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000017",
+      "source": "FSG-CONCEPT-000002",
+      "target": "FSG-GNODE-000001",
+      "relation": "has_narrower_concept",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000018",
+      "source": "FSG-GNODE-000001",
+      "target": "FSG-GNODE-000002",
+      "relation": "used_in_system",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000019",
+      "source": "FSG-GNODE-000001",
+      "target": "FSG-GNODE-000003",
+      "relation": "used_in_system",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000020",
+      "source": "FSG-GNODE-000002",
+      "target": "FSG-EXPR-000014",
+      "relation": "has_member",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000021",
+      "source": "FSG-GNODE-000002",
+      "target": "FSG-EXPR-000015",
+      "relation": "has_member",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000022",
+      "source": "FSG-GNODE-000003",
+      "target": "FSG-EXPR-000016",
+      "relation": "has_member",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000023",
+      "source": "FSG-EXPR-000014",
+      "target": "FSG-CONCEPT-000002",
+      "relation": "is_instance_of",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000024",
+      "source": "FSG-EXPR-000015",
+      "target": "FSG-CONCEPT-000002",
+      "relation": "is_instance_of",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000025",
+      "source": "FSG-EXPR-000016",
+      "target": "FSG-CONCEPT-000002",
+      "relation": "is_instance_of",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000026",
+      "source": "FSG-EXPR-000017",
+      "target": "FSG-GNODE-000004",
+      "relation": "is_instance_of",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000027",
+      "source": "FSG-GNODE-000004",
+      "target": "FSG-GNODE-000006",
+      "relation": "has_narrower_concept",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000028",
+      "source": "FSG-EXPR-000017",
+      "target": "FSG-GNODE-000009",
+      "relation": "has_usage",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000029",
+      "source": "FSG-EXPR-000014",
+      "target": "FSG-GNODE-000008",
+      "relation": "has_usage",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000030",
+      "source": "FSG-GNODE-000008",
+      "target": "FSG-GNODE-000005",
+      "relation": "interpreted_as",
+      "context": {},
+      "status": "provisional"
+    },
+    {
+      "id": "FSG-GEDGE-000031",
+      "source": "FSG-GNODE-000009",
+      "target": "FSG-GNODE-000006",
+      "relation": "interpreted_as",
+      "context": {},
+      "status": "provisional"
+    }
+  ]
+}
