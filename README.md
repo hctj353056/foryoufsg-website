@@ -17,19 +17,16 @@
 foryoufsg-website/
 ├── wiki-src/                 # 词库源码（只改这里）
 │   ├── 内容/                 # 词条，文件夹名即分组
-│   │   ├── 数学/
-│   │   ├── 项目/
-│   │   ├── 研究/
-│   │   └── 关于/
+│   ├── 数据/                 # 稳定 ID、概念关系、Tokenizer 映射登记簿
 │   ├── 素材/
-│   │   ├── 样式.css          # 深色 + 金色，与主站同一套语言
-│   │   └── 检索.js           # 检索引擎，零依赖
-│   └── 构建.py               # 生成器，Python 标准库
+│   │   ├── 样式.css
+│   │   └── 检索.js
+│   ├── 构建.py               # 静态网站生成器
+│   └── 校验数据.py           # 数据校验与静态 JSON 导出
 ├── knowledge-base/           # 早期博客数据存档，不参与构建
 ├── _site/                    # 产物（构建生成，不入库）
-├── CNAME                     # 自定义域名
-├── .github/workflows/        # 自动构建与发布
-└── README.md
+├── CNAME
+└── .github/workflows/        # 自动校验与 Pages 发布
 ```
 
 ## 写一条词条
@@ -56,10 +53,36 @@ foryoufsg-website/
 
 构建同时统计反向链接，显示在词条页底部。
 
+## 机器可读知识接口
+
+词条 Markdown 面向人类阅读；`wiki-src/数据/registry.json` 是带稳定 ID 的结构化登记簿。两者分工不同：
+
+- Entry ID 标识文档条目；
+- Concept ID 标识概念身份；
+- Expression ID 标识具体语言/符号表达；
+- Tokenizer Profile 标识某个特定版本的分词器；
+- Token Mapping 记录精确输入文本在该 Tokenizer 下的 Token ID 序列及往返验证。
+
+**Token ID 不跨 Tokenizer 通用。**同一个词可能切成一个或多个 Token；上下文也可能改变切分。当前登记簿不猜测任何模型的 Token ID，等取得可复核的实测结果再登记。
+
+部署后静态 JSON 位于 `https://fsg.foryoufsg.com/data/v1/`，入口为：
+
+- `manifest.json`：版本和文件清单
+- `registry.json`：完整数据
+- `entries.json`、`concepts.json`、`expressions.json`、`relations.json`
+- `tokenizers.json`、`token-mappings.json`
+- `schema.json`：JSON Schema
+
+这是一组静态 GET 资源，不是在线写入 API。数据修改仍通过 Git 提交，校验后由 Pages 发布。
+
+详细规则见 [[跨模型语义互操作与 Token 映射规范]]。
+
 ## 构建
 
 ```bash
 python3 wiki-src/构建.py
+python3 wiki-src/校验数据.py --check
+python3 wiki-src/校验数据.py --export
 ```
 
 产物写入 `_site/`（已在 `.gitignore` 中）。**只改 `wiki-src/`，不要手改 `_site/`**，每次构建都会清空重建。
@@ -69,20 +92,14 @@ python3 wiki-src/构建.py
 推送 `main` 即自动部署：
 
 ```
-push → Actions: checkout → python3 wiki-src/构建.py → upload _site → deploy
+push → 构建网站 → 校验并导出 JSON → upload _site → deploy
 ```
 
 ⚠️ 仓库的 Pages 构建来源必须是 **GitHub Actions**（`build_type: workflow`），不能是「从分支部署」——否则 `_site/` 不在 git 里，页面会是 404。
 
 ## 版本
 
-当前 `v0.0.3`。版本号在 `wiki-src/构建.py` 顶部：
-
-```python
-版本 = "0.0.3"
-```
-
-构建时注入三处：每个页面的 `<meta name="version">`、顶栏徽章、页脚。改一处即全站同步。
+网站版本号在 `wiki-src/构建.py` 顶部，当前为 `0.0.3`。构建时注入每个页面的 meta、顶栏徽章和页脚。数据登记簿版本独立记录在 `registry.json` 的 `dataset_version` 与 `schema_version` 中。
 
 ## 检索规则
 
@@ -96,9 +113,10 @@ push → Actions: checkout → python3 wiki-src/构建.py → upload _site → d
 
 ## 技术栈
 
-- Python 3 标准库（构建器，零第三方依赖）
+- Python 3 标准库（构建器与数据校验，零第三方依赖）
 - 原生 JavaScript（检索，无框架）
-- GitHub Pages（托管）
+- JSON + JSON Schema（机器可读知识登记簿）
+- GitHub Actions / GitHub Pages（校验、构建与静态托管）
 
 ## 许可证
 

@@ -1,0 +1,35 @@
+name: Validate knowledge registry
+
+on:
+  pull_request:
+    paths:
+      - "wiki-src/**"
+      - ".github/workflows/validate-knowledge.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "wiki-src/**"
+      - ".github/workflows/validate-knowledge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build static website
+        run: python3 wiki-src/构建.py
+      - name: Validate and export registry
+        run: python3 wiki-src/校验数据.py --export
+      - name: Verify generated API files
+        run: |
+          test -s _site/data/v1/manifest.json
+          test -s _site/data/v1/registry.json
+          python3 -m json.tool _site/data/v1/registry.json > /dev/null

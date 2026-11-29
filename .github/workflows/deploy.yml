@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: 构建词库
         run: python3 wiki-src/构建.py
+      - name: 校验并导出机器可读词库
+        run: python3 wiki-src/校验数据.py --export
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

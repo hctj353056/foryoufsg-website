@@ -1,0 +1,471 @@
+{
+  "registry_id": "FSG-KNOWLEDGE-REGISTRY",
+  "schema_version": "1.0.0",
+  "dataset_version": "0.2.0",
+  "description": "蜉蝣阁跨语言、跨领域知识登记簿。稳定记录身份与模型专属编码分离。",
+  "entries": [
+    {
+      "id": "FSG-ENTRY-000001",
+      "title": "符号",
+      "path": "语言与符号/符号.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000001"
+    },
+    {
+      "id": "FSG-ENTRY-000002",
+      "title": "字符",
+      "path": "语言与符号/字符.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000002"
+    },
+    {
+      "id": "FSG-ENTRY-000003",
+      "title": "文字",
+      "path": "语言与符号/文字.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000003"
+    },
+    {
+      "id": "FSG-ENTRY-000004",
+      "title": "语素",
+      "path": "语言与符号/语素.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000004"
+    },
+    {
+      "id": "FSG-ENTRY-000005",
+      "title": "词",
+      "path": "语言与符号/词.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000005"
+    },
+    {
+      "id": "FSG-ENTRY-000006",
+      "title": "词汇",
+      "path": "语言与符号/词汇.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000006"
+    },
+    {
+      "id": "FSG-ENTRY-000007",
+      "title": "义项",
+      "path": "语言与符号/义项.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000007"
+    },
+    {
+      "id": "FSG-ENTRY-000008",
+      "title": "概念",
+      "path": "语言与符号/概念.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000008"
+    },
+    {
+      "id": "FSG-ENTRY-000009",
+      "title": "意义",
+      "path": "语言与符号/意义.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000009"
+    },
+    {
+      "id": "FSG-ENTRY-000010",
+      "title": "语境",
+      "path": "语言与符号/语境.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000010"
+    },
+    {
+      "id": "FSG-ENTRY-000011",
+      "title": "领域",
+      "path": "语言与符号/领域.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000011"
+    },
+    {
+      "id": "FSG-ENTRY-000012",
+      "title": "表征",
+      "path": "语言与符号/表征.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000012"
+    },
+    {
+      "id": "FSG-ENTRY-000013",
+      "title": "意象",
+      "path": "语言与符号/意象.md",
+      "record_type": "concept_entry",
+      "status": "provisional",
+      "concept_id": "FSG-CONCEPT-000013"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "FSG-CONCEPT-000001",
+      "preferred_label": "符号",
+      "concept_type": "symbol_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000001"
+    },
+    {
+      "id": "FSG-CONCEPT-000002",
+      "preferred_label": "字符",
+      "concept_type": "character_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000002"
+    },
+    {
+      "id": "FSG-CONCEPT-000003",
+      "preferred_label": "文字",
+      "concept_type": "writing_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000003"
+    },
+    {
+      "id": "FSG-CONCEPT-000004",
+      "preferred_label": "语素",
+      "concept_type": "morpheme_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000004"
+    },
+    {
+      "id": "FSG-CONCEPT-000005",
+      "preferred_label": "词",
+      "concept_type": "word_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000005"
+    },
+    {
+      "id": "FSG-CONCEPT-000006",
+      "preferred_label": "词汇",
+      "concept_type": "lexicon_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000006"
+    },
+    {
+      "id": "FSG-CONCEPT-000007",
+      "preferred_label": "义项",
+      "concept_type": "sense_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000007"
+    },
+    {
+      "id": "FSG-CONCEPT-000008",
+      "preferred_label": "概念",
+      "concept_type": "concept_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000008"
+    },
+    {
+      "id": "FSG-CONCEPT-000009",
+      "preferred_label": "意义",
+      "concept_type": "meaning_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000009"
+    },
+    {
+      "id": "FSG-CONCEPT-000010",
+      "preferred_label": "语境",
+      "concept_type": "context_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000010"
+    },
+    {
+      "id": "FSG-CONCEPT-000011",
+      "preferred_label": "领域",
+      "concept_type": "domain_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000011"
+    },
+    {
+      "id": "FSG-CONCEPT-000012",
+      "preferred_label": "表征",
+      "concept_type": "representation_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000012"
+    },
+    {
+      "id": "FSG-CONCEPT-000013",
+      "preferred_label": "意象",
+      "concept_type": "mental_image_concept",
+      "definition_status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000013"
+    }
+  ],
+  "expressions": [
+    {
+      "id": "FSG-EXPR-000001",
+      "surface_form": "符号",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000001"
+    },
+    {
+      "id": "FSG-EXPR-000002",
+      "surface_form": "字符",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000002"
+    },
+    {
+      "id": "FSG-EXPR-000003",
+      "surface_form": "文字",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000003"
+    },
+    {
+      "id": "FSG-EXPR-000004",
+      "surface_form": "语素",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000004"
+    },
+    {
+      "id": "FSG-EXPR-000005",
+      "surface_form": "词",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000005"
+    },
+    {
+      "id": "FSG-EXPR-000006",
+      "surface_form": "词汇",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000006"
+    },
+    {
+      "id": "FSG-EXPR-000007",
+      "surface_form": "义项",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000007"
+    },
+    {
+      "id": "FSG-EXPR-000008",
+      "surface_form": "概念",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000008"
+    },
+    {
+      "id": "FSG-EXPR-000009",
+      "surface_form": "意义",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000009"
+    },
+    {
+      "id": "FSG-EXPR-000010",
+      "surface_form": "语境",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000010"
+    },
+    {
+      "id": "FSG-EXPR-000011",
+      "surface_form": "领域",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000011"
+    },
+    {
+      "id": "FSG-EXPR-000012",
+      "surface_form": "表征",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000012"
+    },
+    {
+      "id": "FSG-EXPR-000013",
+      "surface_form": "意象",
+      "language": "zh-Hans",
+      "script": "Han",
+      "expression_type": "lexical_expression",
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000013"
+    }
+  ],
+  "relations": [
+    {
+      "id": "FSG-REL-000001",
+      "subject_id": "FSG-EXPR-000001",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000001",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000001"
+    },
+    {
+      "id": "FSG-REL-000002",
+      "subject_id": "FSG-EXPR-000002",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000002",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000002"
+    },
+    {
+      "id": "FSG-REL-000003",
+      "subject_id": "FSG-EXPR-000003",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000003",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000003"
+    },
+    {
+      "id": "FSG-REL-000004",
+      "subject_id": "FSG-EXPR-000004",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000004",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000004"
+    },
+    {
+      "id": "FSG-REL-000005",
+      "subject_id": "FSG-EXPR-000005",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000005",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000005"
+    },
+    {
+      "id": "FSG-REL-000006",
+      "subject_id": "FSG-EXPR-000006",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000006",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000006"
+    },
+    {
+      "id": "FSG-REL-000007",
+      "subject_id": "FSG-EXPR-000007",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000007",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000007"
+    },
+    {
+      "id": "FSG-REL-000008",
+      "subject_id": "FSG-EXPR-000008",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000008",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000008"
+    },
+    {
+      "id": "FSG-REL-000009",
+      "subject_id": "FSG-EXPR-000009",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000009",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000009"
+    },
+    {
+      "id": "FSG-REL-000010",
+      "subject_id": "FSG-EXPR-000010",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000010",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000010"
+    },
+    {
+      "id": "FSG-REL-000011",
+      "subject_id": "FSG-EXPR-000011",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000011",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000011"
+    },
+    {
+      "id": "FSG-REL-000012",
+      "subject_id": "FSG-EXPR-000012",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000012",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000012"
+    },
+    {
+      "id": "FSG-REL-000013",
+      "subject_id": "FSG-EXPR-000013",
+      "predicate": "denotes",
+      "object_id": "FSG-CONCEPT-000013",
+      "scope": {
+        "language": "zh-Hans"
+      },
+      "status": "provisional",
+      "source_entry_id": "FSG-ENTRY-000013"
+    }
+  ],
+  "tokenizer_profiles": [],
+  "token_mappings": []
+}
