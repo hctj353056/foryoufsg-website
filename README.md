@@ -120,7 +120,9 @@ push → 构建网站 → 校验并导出 JSON → upload _site → deploy
 
 ## 许可证
 
-个人网站不开源
+- 代码和配置（`wiki-src/*.py`、`wiki-src/素材/`、`.github/` 等）：MIT，见 [LICENSE](LICENSE)。
+- 词条正文和机器可读数据（`wiki-src/内容/`、`wiki-src/数据/`，以及站点上的 `data/v1/`）：CC BY-SA 4.0，见 [LICENSE-CONTENT.md](LICENSE-CONTENT.md)。
+- 不在上述许可范围内：`knowledge-base/` 和 `图片/`，保留所有权利。
 
 ***
 
